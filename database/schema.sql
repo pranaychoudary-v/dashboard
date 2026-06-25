@@ -1,0 +1,107 @@
+CREATE DATABASE IF NOT EXISTS mru_dashboard;
+USE mru_dashboard;
+
+CREATE TABLE IF NOT EXISTS students (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(160) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  roll_number VARCHAR(40) NOT NULL UNIQUE,
+  branch VARCHAR(120) NOT NULL,
+  semester INT NOT NULL,
+  cgpa DECIMAL(3,2) DEFAULT 0,
+  skills TEXT,
+  certifications TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS faculty (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(160) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  department VARCHAR(120) NOT NULL,
+  designation VARCHAR(120) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS attendance (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT NOT NULL,
+  subject VARCHAR(120) NOT NULL,
+  month VARCHAR(20) NOT NULL,
+  percentage DECIMAL(5,2) NOT NULL,
+  risk_level VARCHAR(30) NOT NULL,
+  FOREIGN KEY (student_id) REFERENCES students(id)
+);
+
+CREATE TABLE IF NOT EXISTS marks (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT NOT NULL,
+  subject VARCHAR(120) NOT NULL,
+  internal_marks DECIMAL(5,2) NOT NULL,
+  external_marks DECIMAL(5,2) NOT NULL,
+  sgpa DECIMAL(3,2) NOT NULL,
+  cgpa DECIMAL(3,2) NOT NULL,
+  grade VARCHAR(5) NOT NULL,
+  FOREIGN KEY (student_id) REFERENCES students(id)
+);
+
+CREATE TABLE IF NOT EXISTS assignments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT NOT NULL,
+  subject VARCHAR(120) NOT NULL,
+  title VARCHAR(180) NOT NULL,
+  due_date DATE NOT NULL,
+  status VARCHAR(40) NOT NULL,
+  file_url VARCHAR(255),
+  FOREIGN KEY (student_id) REFERENCES students(id)
+);
+
+CREATE TABLE IF NOT EXISTS timetable (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  branch VARCHAR(120) NOT NULL,
+  semester INT NOT NULL,
+  day VARCHAR(20) NOT NULL,
+  subject VARCHAR(120) NOT NULL,
+  start_time TIME NOT NULL,
+  end_time TIME NOT NULL,
+  room VARCHAR(40) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS exams (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  branch VARCHAR(120) NOT NULL,
+  semester INT NOT NULL,
+  subject VARCHAR(120) NOT NULL,
+  exam_date DATE NOT NULL,
+  start_time TIME NOT NULL,
+  hall VARCHAR(40) NOT NULL,
+  result_status VARCHAR(40) DEFAULT 'Upcoming'
+);
+
+CREATE TABLE IF NOT EXISTS fees (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT NOT NULL,
+  receipt_no VARCHAR(80) NOT NULL,
+  amount DECIMAL(10,2) NOT NULL,
+  due_date DATE,
+  paid_date DATE,
+  status VARCHAR(40) NOT NULL,
+  FOREIGN KEY (student_id) REFERENCES students(id)
+);
+
+CREATE TABLE IF NOT EXISTS notifications (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(180) NOT NULL,
+  category VARCHAR(60) NOT NULL,
+  message TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS placements (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  company VARCHAR(140) NOT NULL,
+  package_lpa DECIMAL(5,2) NOT NULL,
+  eligibility VARCHAR(180) NOT NULL,
+  application_status VARCHAR(60) NOT NULL
+);
