@@ -27,6 +27,15 @@ copy .env.example .env
 uvicorn app.main:app --reload
 ```
 
+## Streamlit Deployment
+
+Use `streamlit_app.py` as the Streamlit Cloud entry point.
+
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
 ## MySQL
 
 ```bash
